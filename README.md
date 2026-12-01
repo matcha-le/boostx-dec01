@@ -6,6 +6,8 @@
 
 An entry for make.fun's [Boost make.fun's newest posts on X](https://make.fun/bounty/boost-x-daily-20261201-0600) bounty (1 Dec 2026, 13:00 WIB – 2 Dec 2026, 13:00 WIB). Pot $100 across 50 paid places; 1st place $20.
 
+**Status:** template — the 4 post slots in `POSTS.json` are still unfilled. Wok posts the 4 quote posts on X himself; the guard fills in their addresses here before the check and submit. Deadline 2 Dec 2026, 13:00 WIB.
+
 ## The entry is the posts
 
 Up to 4 posts from [@aghsagita3](https://x.com/aghsagita3) on X, each one a quote of — or a direct reply to — a different post from [@makefunai](https://x.com/makefunai)'s pool. The pool is every @makefunai post from the floor post on:

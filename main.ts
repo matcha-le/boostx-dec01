@@ -90,12 +90,22 @@ if (placeholders.length > 0) {
         `posts[${i}] is not an X post address (want https://x.com/<handle>/status/<id>): ${entry}`,
       );
     }
+    // The gate refuses a post by @makefunai itself: the entry's posts must be
+    // the entrant's own, never make.fun's. The /i/web/status/<id> form carries
+    // no handle, so it skips this check and is caught by the gate instead.
+    const handle = entry.match(
+      /^https:\/\/(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]+)\/status\//,
+    )?.[1];
+    if (handle !== undefined && handle.toLowerCase() === 'makefunai') {
+      fail(`posts[${i}] is by @makefunai — the entry's posts must be your own`);
+    }
     const id = entry.match(/\/status\/([0-9]+)/)?.[1] ?? entry;
     if (seen.has(id)) {
       fail(`posts[${i}] repeats post ${id} — one post per make.fun post`);
     }
     seen.add(id);
   }
+  console.log(`POSTS.json: ${posts.length} post(s) validated — ready to submit.`);
 }
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
